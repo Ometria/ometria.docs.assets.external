@@ -4832,17 +4832,17 @@
           },
           "special_price": {
             "type": "number",
-            "description": "Optional. A <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special</a> (discounted) price for this store, used in conjunction with special_price_dt_from and special_price_dt_to.\nThis is not inherited from the parent product: to run a promotion in one store only, set it on that store's listing.",
+            "description": "Optional. A <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special</a> (discounted) price for this store, used in conjunction with special_price_dt_from and special_price_dt_to.\nThis is not inherited from the parent product: to run a promotion in one store only, set it on that store's listing.\nWhen you set special_price on a listing, always send special_price_dt_from and special_price_dt_to on the same listing. Listing dates are not taken from the parent product, and a special price with no dates is treated as always valid.",
             "format": "float"
           },
           "special_price_dt_from": {
             "type": "string",
-            "description": "Optional. The datetime that this listing's <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special price</a> begins. Format YYYY-MM-DD HH:II:SS.\nIf left empty, the parent product's special_price_dt_from is used.",
+            "description": "Optional. The datetime that this listing's <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special price</a> begins. Format YYYY-MM-DD HH:II:SS.",
             "format": "date-time"
           },
           "special_price_dt_to": {
             "type": "string",
-            "description": "Optional. The datetime that this listing's <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special price</a> ends. Format YYYY-MM-DD HH:II:SS.\nIf left empty, the parent product's special_price_dt_to is used.",
+            "description": "Optional. The datetime that this listing's <a href=\"https://ometria-api-reference.readme.io/docs/product-endpoint#special-price\" target=\"_blank\">special price</a> ends. Format YYYY-MM-DD HH:II:SS.",
             "format": "date-time"
           },
           "url": {
