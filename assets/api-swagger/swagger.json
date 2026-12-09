@@ -1428,7 +1428,29 @@
         },
         "responses": {
           "200": {
-            "description": "Email successfully sent"
+            "description": "Email successfully sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "description": "Unique ID of the email that was sent. When your email events export includes transactional emails, the same value is in its `uuid` column on every event for this email. Store it to match those events to your own records, such as an order.",
+                      "example": "9f2c4e1b7a3d4c5e8f6a0b1c2d3e4f5a"
+                    }
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "API key is not authorised to access this resource"
