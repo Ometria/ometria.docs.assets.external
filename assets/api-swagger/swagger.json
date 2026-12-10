@@ -3,7 +3,7 @@
   "info": {
     "version": "1.1.0",
     "title": "Ometria data API",
-    "description": "Welcome to the Ometria API reference.\n\n\nThe Ometria API is organized around the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) methodology, and it uses resource-oriented URLs, and common HTTP response codes to indicate API errors. All requests are authenticated using an API key which can be obtained from your account settings.\n\n### HTTPS\n\nAll requests to the Ometria API MUST be carried out via HTTPS. API servers do not listen on unsecured HTTP ports to avoid the possibility of insecure information exchange.\n\n### Message encoding\n\nThe V2 Ometria API uses JSON encoding for all data exchanges and assumes UTF-8 character encoding throughout.\n\n### Rate limits\n\nThe Ometria API has a default rate limit of 4 requests per second per Ometria account. The /push/ endpoint allows 8 requests per second per Ometria account. If you expect to exceed this limit, please contact us.\n\nIn the case of your application being rate limited, the HTTP code 429 (too many requests) will be returned. In this case your application should reduce the number of requests it is trying to send.",
+    "description": "Welcome to the Ometria API reference.\n\n\nThe Ometria API is organized around the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) methodology, and it uses resource-oriented URLs, and common HTTP response codes to indicate API errors. All requests are authenticated using an API key which can be obtained from your account settings.\n\n### Access scopes\n\nEach API key carries one or more access scopes. Most endpoints need `read:default` to read data (`GET`) or `write:default` to send or change data (`POST`, `PUT`, `DELETE`); a key with only `write:default` cannot read. The translations endpoints use `read:translations` and `write:translations` instead. Where an endpoint checks a scope, it names that scope under Authorization, and a key without it gets a 403 response.\n\n### HTTPS\n\nAll requests to the Ometria API MUST be carried out via HTTPS. API servers do not listen on unsecured HTTP ports to avoid the possibility of insecure information exchange.\n\n### Message encoding\n\nThe V2 Ometria API uses JSON encoding for all data exchanges and assumes UTF-8 character encoding throughout.\n\n### Rate limits\n\nThe Ometria API has a default rate limit of 4 requests per second per Ometria account. The /push/ endpoint allows 8 requests per second per Ometria account. If you expect to exceed this limit, please contact us.\n\nIn the case of your application being rate limited, the HTTP code 429 (too many requests) will be returned. In this case your application should reduce the number of requests it is trying to send.",
     "contact": {
       "name": "Ometria",
       "email": "support@ometria.com",
@@ -50,6 +50,9 @@
           "description": "Push object list",
           "required": true
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "202": {
             "description": "Push object accepted",
@@ -119,6 +122,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of Product objects",
@@ -156,6 +162,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -290,6 +299,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of Order objects",
@@ -348,6 +360,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "Order object",
@@ -376,6 +391,9 @@
         "summary": "List Collections",
         "description": "List contact collections along with counts of records in each collection",
         "parameters": [],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "Collection objects",
@@ -443,6 +461,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of Contact objects",
@@ -489,6 +510,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -538,6 +562,9 @@
               "default": "0"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -597,6 +624,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of custom event objects",
@@ -643,6 +673,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -765,6 +798,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of profile objects",
@@ -805,6 +841,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1180,6 +1219,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "List of lists as JSON array",
@@ -1217,6 +1259,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1265,6 +1310,9 @@
               "format": "date"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1323,6 +1371,9 @@
               "default": 0
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1385,6 +1436,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "Return contacts as line delimited (separated by \"\\n\") JSON objects, suitable for streaming",
@@ -1426,6 +1480,9 @@
           "description": "Transactional Email object",
           "required": true
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "Email successfully sent",
@@ -1475,6 +1532,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1532,6 +1592,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "An array of unsubscribe objects.",
@@ -1559,6 +1622,9 @@
         ],
         "summary": "List GDPR related data anonymisation requests",
         "description": "Returns previously filed GDPR related data anonymisation requests and their status.",
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "An array of data anonymisation objects.",
@@ -1616,6 +1682,9 @@
           "description": "Provide exactly one identifier: `email_address`, `phone_number`, `customer_id`, or an `identifier` object referencing any identifier defined in your identity resolution configuration (e.g. `loyalty_id`).",
           "required": true
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "GDPR data anonymisation request object successfully created",
@@ -1650,6 +1719,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1702,6 +1774,9 @@
               "default": 0
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -1792,6 +1867,9 @@
           "description": "Provide the `profile_hash` of the profile and the `fields` to erase: `email`, `phone`, or both.",
           "required": true
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "202": {
             "description": "Field forget request accepted and queued for processing.",
@@ -1895,6 +1973,9 @@
           "description": "`requests`: a non-empty list, capped at 100, of the same `profile_hash`/`fields` objects `POST /field-forget` accepts.",
           "required": true
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "202": {
             "description": "Returns one result per submitted item.",
@@ -1984,6 +2065,9 @@
               "type": "string"
             }
           }
+        ],
+        "security": [
+          {"apiKeyReadDefault": []}
         ],
         "responses": {
           "200": {
@@ -2231,6 +2315,9 @@
             "description": "Sort custom fields by the given field."
           }
         ],
+        "security": [
+          {"apiKeyReadDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "The list of custom fields.",
@@ -2251,6 +2338,28 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key does not have the `read:default` access scope.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "scopes_header_missing": {
+                    "value": {
+                      "detail": "Forbidden: Ometria-Access-Scopes header missing"
+                    }
+                  },
+                  "incorrect_access_scopes": {
+                    "value": {
+                      "detail": "Forbidden: Incorrect access scopes"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2286,6 +2395,9 @@
             }
           }
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "The created custom field.",
@@ -2306,6 +2418,33 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key does not have the `write:default` access scope. Also returned when the account has reached its custom field limit.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "scopes_header_missing": {
+                    "value": {
+                      "detail": "Forbidden: Ometria-Access-Scopes header missing"
+                    }
+                  },
+                  "incorrect_access_scopes": {
+                    "value": {
+                      "detail": "Forbidden: Incorrect access scopes"
+                    }
+                  },
+                  "custom_field_limit": {
+                    "value": {
+                      "detail": "You have reached your limited (600) number of custom fields."
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2341,6 +2480,9 @@
             }
           }
         },
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "The updated custom field.",
@@ -2361,6 +2503,28 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key does not have the `write:default` access scope.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "scopes_header_missing": {
+                    "value": {
+                      "detail": "Forbidden: Ometria-Access-Scopes header missing"
+                    }
+                  },
+                  "incorrect_access_scopes": {
+                    "value": {
+                      "detail": "Forbidden: Incorrect access scopes"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2419,6 +2583,9 @@
             }
           }
         ],
+        "security": [
+          {"apiKeyWriteDefault": []}
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2437,6 +2604,28 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key does not have the `write:default` access scope.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "scopes_header_missing": {
+                    "value": {
+                      "detail": "Forbidden: Ometria-Access-Scopes header missing"
+                    }
+                  },
+                  "incorrect_access_scopes": {
+                    "value": {
+                      "detail": "Forbidden: Incorrect access scopes"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2749,6 +2938,18 @@
         "name": "X-Ometria-Auth",
         "in": "header",
         "description": "Ometria API key which can be obtained from your Ometria account administrator. **Note**: The API key must have the scope `write:translations`."
+      },
+      "apiKeyReadDefault": {
+        "type": "apiKey",
+        "name": "X-Ometria-Auth",
+        "in": "header",
+        "description": "Ometria API key which can be obtained from your Ometria account administrator. **Note**: The API key must have the scope `read:default`."
+      },
+      "apiKeyWriteDefault": {
+        "type": "apiKey",
+        "name": "X-Ometria-Auth",
+        "in": "header",
+        "description": "Ometria API key which can be obtained from your Ometria account administrator. **Note**: The API key must have the scope `write:default`."
       }
     },
     "schemas": {
