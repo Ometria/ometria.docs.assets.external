@@ -971,7 +971,7 @@
           "Profiles"
         ],
         "summary": "Get the status of merge jobs.",
-        "description": "Get the status of merge jobs.",
+        "description": "Get the status of merge jobs in your account. Jobs are ordered by `dt_updated`, newest first by default (see `order`), with ties broken by `job_id` in the same direction.\n\nUse `status`, `updated_after` and `updated_before` to narrow the results, and `fields` to include details of each merge, such as which profiles were merged into which. For example, to find out which profiles were merged since a given time:\n\n`GET /merge-profile?status=completed&updated_after=2024-01-15T00:00:00Z&fields=job_id&fields=dt_updated&fields=survivor_profile_hash&fields=merged_profile_hashes`\n\n### Pagination\n\nYou can page through results with `offset`. With the default newest-first order you can also page by time: pass the `dt_updated` of the last job on the current page as `updated_before` for the next request. To get `dt_updated`, include it in `fields`. `updated_before` is exclusive. If several jobs have exactly the same `dt_updated`, use `offset` instead, so no jobs are skipped.",
         "parameters": [
           {
             "name": "limit",
@@ -994,6 +994,75 @@
               "type": "integer",
               "minimum": 0,
               "default": 0
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Only return jobs with this status.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_progress",
+                "completed",
+                "failed"
+              ]
+            }
+          },
+          {
+            "name": "updated_after",
+            "in": "query",
+            "description": "Only return jobs updated at or after this ISO 8601 datetime (inclusive), e.g. `2024-01-15T00:00:00Z`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "updated_before",
+            "in": "query",
+            "description": "Only return jobs updated before this ISO 8601 datetime (exclusive), e.g. `2024-01-15T00:00:00Z`. With the default newest-first order, pass the `dt_updated` of the last job on the current page to get the next page.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction by `dt_updated`. Ties are broken by `job_id` in the same direction. `desc` (the default) returns the newest jobs first. With `asc`, page with `offset`. `updated_after` is inclusive, so paging by time would return the last job of each page again.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "The fields to return for each job. Repeat the parameter to request several fields, e.g. `?fields=job_id&fields=status&fields=merged_profile_hashes`. When omitted, each job has `job_id` and `status`. When given, only the listed fields are returned, so include `job_id` and `status` if you need them.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "job_id",
+                  "status",
+                  "dt_updated",
+                  "survivor_profile_hash",
+                  "merged_profile_hashes"
+                ]
+              }
             }
           }
         ],
@@ -1029,31 +1098,55 @@
                     }
                   }
                 },
-                "example": {
-                  "offset": 2,
-                  "limit": 10,
-                  "job_count": 3,
-                  "total_job_count": 5,
-                  "jobs": [
-                    {
-                      "job_id": 12,
-                      "status": "finished"
-                    },
-                    {
-                      "job_id": 13,
-                      "status": "failed"
-                    },
-                    {
-                      "job_id": 14,
-                      "status": "in_progress"
+                "examples": {
+                  "default": {
+                    "summary": "Default fields",
+                    "value": {
+                      "offset": 0,
+                      "limit": 10,
+                      "job_count": 3,
+                      "total_job_count": 3,
+                      "jobs": [
+                        {
+                          "job_id": 14,
+                          "status": "in_progress"
+                        },
+                        {
+                          "job_id": 13,
+                          "status": "failed"
+                        },
+                        {
+                          "job_id": 12,
+                          "status": "completed"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "with_fields": {
+                    "summary": "Requested fields (?status=completed&fields=job_id&fields=dt_updated&fields=survivor_profile_hash&fields=merged_profile_hashes)",
+                    "value": {
+                      "offset": 0,
+                      "limit": 10,
+                      "job_count": 1,
+                      "total_job_count": 1,
+                      "jobs": [
+                        {
+                          "job_id": 12,
+                          "dt_updated": "2024-01-15T10:30:00+00:00",
+                          "survivor_profile_hash": "27f4-8337f0-002384af",
+                          "merged_profile_hashes": [
+                            "27f4-26e69b-0000007b"
+                          ]
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
           },
           "400": {
-            "description": "Invalid limit or offset.",
+            "description": "Invalid query parameter, e.g. `limit` or `offset` out of range, or an unsupported `status`, `order` or `fields` value.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1106,19 +1199,66 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "The fields to return. Repeat the parameter to request several fields, e.g. `?fields=job_id&fields=status&fields=merged_profile_hashes`. When omitted, the response has `job_id` and `status`. When given, only the listed fields are returned, so include `job_id` and `status` if you need them.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "job_id",
+                  "status",
+                  "dt_updated",
+                  "survivor_profile_hash",
+                  "merged_profile_hashes"
+                ]
+              }
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "The statuses of the merge jobs.",
+            "description": "The status of the merge job.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MergeProfileJobStatus"
                 },
-                "example": {
-                  "job_id": 1234,
-                  "status": "finished"
+                "examples": {
+                  "default": {
+                    "summary": "Default fields",
+                    "value": {
+                      "job_id": 1234,
+                      "status": "completed"
+                    }
+                  },
+                  "with_fields": {
+                    "summary": "Requested fields (?fields=job_id&fields=status&fields=survivor_profile_hash&fields=merged_profile_hashes)",
+                    "value": {
+                      "job_id": 1234,
+                      "status": "completed",
+                      "survivor_profile_hash": "27f4-8337f0-002384af",
+                      "merged_profile_hashes": [
+                        "27f4-26e69b-0000007b"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported `fields` value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
                 }
               }
             }
@@ -1136,8 +1276,8 @@
                 "example": {
                   "status": 404,
                   "type": "about:blank",
-                  "detail": "Merge job 15 not found",
-                  "title": "Bad Request"
+                  "detail": "Merge profile job 15 not found",
+                  "title": "Not Found"
                 }
               }
             }
@@ -5607,6 +5747,22 @@
               "completed",
               "failed"
             ]
+          },
+          "dt_updated": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the job was last updated. For `completed` and `failed` jobs this is effectively when the job finished. Returned only when requested with `fields=dt_updated`."
+          },
+          "survivor_profile_hash": {
+            "type": "string",
+            "description": "The profile hash of the profile that the other profiles were merged into. Returned only when requested with `fields=survivor_profile_hash`."
+          },
+          "merged_profile_hashes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The profile hashes of the profiles that were merged into the survivor. These profiles are now inactive. Returned only when requested with `fields=merged_profile_hashes`."
           }
         }
       },
